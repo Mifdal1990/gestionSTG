@@ -1,0 +1,22 @@
+
+# NetBeans / IntelliJ
+.idea/
+*.iml
+
+# Fichiers générés par Java / Ant
+build/
+dist/
+*.class
+
+# Logs
+*.log
+
+# Fichiers temporaires
+*.tmp
+*.bak
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+# Paramètres privés NetBeans
+nbproject/private/

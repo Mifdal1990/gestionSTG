@@ -1,0 +1,686 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package gestionstg;
+
+import static gestionstg.Grapport.invertDate;
+import java.awt.Color;
+import java.awt.Font;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Vector;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
+
+/**
+ *
+ * @author ASUS
+ */
+public class Grende extends javax.swing.JFrame {
+
+    /**
+     * Creates new form Grende
+     */
+    public Grende() {
+        initComponents();
+         JTableHeader header1 = jTable2.getTableHeader(); 
+         header1.setForeground(Color.BLUE);  
+         header1.setFont(new Font("Arial", Font.BOLD, 14));
+         JTableHeader header = jTable1.getTableHeader(); 
+         header.setForeground(Color.BLUE);  
+         header.setFont(new Font("Arial", Font.BOLD, 14));
+         this.setLocationRelativeTo(null); 
+        table();
+        table1();
+    }
+private void table() {
+    int c;
+    
+    try {
+        Class.forName("oracle.jdbc.driver.OracleDriver");
+        Connection co = DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:xe", "system", "123456");
+
+        PreparedStatement insert = co.prepareStatement("SELECT stagiaires.ID_STAGIAIRE, stagiaires.NOM, stagiaires.PRENOM, stagiaires.DATE_NAISSANCE, stagiaires.ADRESSE, stagiaires.EMAIL, encadrant.NOM || ' ' || encadrant.PRENOM AS NOM_ENCADRANT, suiviederendement1.ID_SR ,suiviederendement1.TAUXRENDEMENT FROM stagiaires JOIN encadrant ON stagiaires.id_encadrant = encadrant.id JOIN suiviederendement1 ON stagiaires.ID_STAGIAIRE = suiviederendement1.id_stg");
+
+        ResultSet rs = insert.executeQuery();
+        ResultSetMetaData Rss = rs.getMetaData();
+        c = Rss.getColumnCount();
+        DefaultTableModel df = (DefaultTableModel)jTable1.getModel();
+        df.setRowCount(0);
+        
+
+        while (rs.next()) {
+            Vector v2 = new Vector();
+            for (int a = 1; a <= c; a++) {
+                v2.add(rs.getString("ID_STAGIAIRE"));
+                v2.add(rs.getString("NOM"));
+                v2.add(rs.getString("PRENOM"));
+                v2.add(rs.getDate("DATE_NAISSANCE"));
+                v2.add(rs.getString("ADRESSE")); 
+                v2.add(rs.getString("Email"));
+                v2.add(rs.getString("NOM_ENCADRANT"));
+                v2.add(rs.getString("ID_SR"));
+                v2.add(rs.getString("TAUXRENDEMENT")); // Adding the new column data
+            }
+
+            df.addRow(v2);
+        }
+
+        co.close();
+    } catch (ClassNotFoundException a) {
+        JOptionPane.showMessageDialog(null, "Erreur de pilote");
+    } catch (SQLException eee) {
+        JOptionPane.showMessageDialog(null, "Erreur de requête ou de connexion à la table");
+    }}
+private void table1() {
+    int c;
+    
+    try {
+        Class.forName("oracle.jdbc.driver.OracleDriver");
+        Connection co = DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:xe", "system", "123456");
+
+        PreparedStatement insert = co.prepareStatement("SELECT stagiaires.ID_STAGIAIRE, stagiaires.NOM, stagiaires.PRENOM, stagiaires.DATE_NAISSANCE, stagiaires.ADRESSE, stagiaires.EMAIL,encadrant.NOM || ' ' || encadrant.PRENOM AS NOM_ENCADRANT FROM stagiaires JOIN encadrant ON stagiaires.id_encadrant = encadrant.id");
+
+        ResultSet rs = insert.executeQuery();
+        ResultSetMetaData Rss = rs.getMetaData();
+        c = Rss.getColumnCount();
+        DefaultTableModel df = (DefaultTableModel)jTable2.getModel();
+        df.setRowCount(0);
+        
+
+        while (rs.next()) {
+            Vector v2 = new Vector();
+            for (int a = 1; a <= c; a++) {
+                v2.add(rs.getString("ID_STAGIAIRE"));
+                v2.add(rs.getString("NOM"));
+                v2.add(rs.getString("PRENOM"));
+                v2.add(rs.getDate("DATE_NAISSANCE"));
+                v2.add(rs.getString("ADRESSE")); 
+                v2.add(rs.getString("Email"));
+                v2.add(rs.getString("NOM_ENCADRANT"));
+            }
+
+            df.addRow(v2);
+        }
+
+        co.close();
+    } catch (ClassNotFoundException a) {
+        JOptionPane.showMessageDialog(null, "Erreur de pilote");
+    } catch (SQLException eee) {
+        JOptionPane.showMessageDialog(null, "Erreur de requête ou de connexion à la table");
+    }}
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jPanel1 = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jTextField2 = new javax.swing.JTextField();
+        jTextField3 = new javax.swing.JTextField();
+        jTextField4 = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        jButton1 = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable2 = new javax.swing.JTable();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        jButton2 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        jButton4 = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        jTextField1 = new javax.swing.JTextField();
+        jLabel8 = new javax.swing.JLabel();
+        jTextField5 = new javax.swing.JTextField();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setUndecorated(true);
+
+        jPanel1.setBackground(new java.awt.Color(51, 255, 51));
+
+        jLabel2.setText("objectifMensuel");
+
+        jLabel3.setText("rendementActuel");
+
+        jLabel4.setText("Id_stgiaire");
+
+        jTable1.setBackground(new java.awt.Color(153, 255, 204));
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "ID_stagaire", "Nom", "¨Prenom", "Date_N", "Adresse", "Email", "Encadrant", "Id_SR", "Taux.R%"
+            }
+        ));
+        jTable1.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_LAST_COLUMN);
+        jScrollPane1.setViewportView(jTable1);
+
+        jButton1.setBackground(new java.awt.Color(0, 102, 255));
+        jButton1.setText("Calculer le rendement");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+
+        jTable2.setBackground(new java.awt.Color(153, 255, 204));
+        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "ID_stagaire", "Nom", "¨Prenom", "Date_N", "Adresse", "Email", "Encadrant"
+            }
+        ));
+        jTable2.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_LAST_COLUMN);
+        jTable2.setName("jTable2"); // NOI18N
+        jScrollPane2.setViewportView(jTable2);
+
+        jLabel5.setFont(new java.awt.Font("Times New Roman", 2, 36)); // NOI18N
+        jLabel5.setText("Gestion Du Rendement");
+
+        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/fleche-gauche.png"))); // NOI18N
+        jLabel6.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel6MouseClicked(evt);
+            }
+        });
+
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/Design_sans_titre__4_-removebg-preview (1).png"))); // NOI18N
+
+        jButton2.setBackground(new java.awt.Color(255, 0, 0));
+        jButton2.setText("Suprimer tous");
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
+
+        jButton3.setBackground(new java.awt.Color(255, 102, 0));
+        jButton3.setText("Suprimer un seule S.Rendement");
+        jButton3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton3ActionPerformed(evt);
+            }
+        });
+
+        jButton4.setBackground(new java.awt.Color(255, 255, 51));
+        jButton4.setText("Rechercher");
+        jButton4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton4ActionPerformed(evt);
+            }
+        });
+
+        jLabel1.setText("Prenom :");
+
+        jTextField1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField1ActionPerformed(evt);
+            }
+        });
+
+        jLabel8.setText("Nom :");
+
+        jTextField5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField5ActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jScrollPane2)
+            .addComponent(jScrollPane1)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGap(110, 110, 110)
+                .addComponent(jButton3)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jButton2)
+                .addGap(68, 68, 68))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(36, 36, 36)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel6)
+                        .addGap(112, 112, 112)
+                        .addComponent(jLabel5)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel3)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jButton1))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel2)
+                                .addGap(18, 18, 18)
+                                .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jLabel4)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(149, 149, 149)))
+                .addComponent(jLabel8)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel7)
+                        .addGap(73, 73, 73))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jButton4)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jLabel1)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(36, 36, 36))))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(23, 23, 23)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel5)
+                            .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(31, 31, 31)
+                        .addComponent(jLabel6)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel2)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel4)
+                        .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel1)
+                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel8)))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButton1)
+                        .addComponent(jButton4)))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton2)
+                    .addComponent(jButton3))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+        
+            int selectedRow = jTable2.getSelectedRow();
+        if(jButton1.getText().equals("Calculer le rendement")){
+            
+        if(selectedRow!= -1){
+            jButton1.setText("Valider");
+            
+           
+            jTextField4.setText(jTable2.getValueAt(selectedRow, 0).toString());
+          
+            
+        
+        }else{ 
+        
+        JOptionPane.showMessageDialog(this, "veuillez selectionnez une ligne : " );}
+        }else{
+            try {
+            // TODO add your handling code here:
+            Class.forName("oracle.jdbc.driver.OracleDriver");
+        } catch (ClassNotFoundException ex) {
+            Logger.getLogger(Stginfo.class.getName()).log(Level.SEVERE, null, ex);
+        }
+            
+       try ( 
+               
+               Connection conn = DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:xe", "system", "123456")) {
+    String sql = "INSERT INTO suiviederendement1 (objectifMensuel ,rendementActuel,tauxRendement,id_stg) VALUES ( ?, ?, ?,?)";
+    try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+     
+        pstmt.setDouble(1, Double.parseDouble(jTextField2.getText().trim().toLowerCase()));
+        pstmt.setDouble(2, Double.parseDouble(jTextField3.getText().trim().toLowerCase()));
+        
+        Double taux_d_r = 100 * (Double.parseDouble(jTextField3.getText().trim().toLowerCase()) / Double.parseDouble(jTextField2.getText().trim().toLowerCase()));
+        pstmt.setDouble(3, taux_d_r);
+        
+        pstmt.setInt(4, Integer.parseInt(jTextField4.getText().trim().toLowerCase()));
+        
+        pstmt.executeUpdate();
+        JOptionPane.showMessageDialog(this, "Rendement ajouté avec succès !");
+        table();
+        // Clear the text fields
+       
+        jTextField2.setText("");
+        
+        jButton1.setText("Calculer le rendement");
+        jTextField3.setText("");
+         jTextField4.setText("");
+         
+        
+    }
+} catch (Exception e) {
+    e.printStackTrace();
+    JOptionPane.showMessageDialog(this, "Erreur lors de l'ajout du rapport : " + e.getMessage());
+}}
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jLabel6MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel6MouseClicked
+        // TODO add your handling code here:
+        this.hide();
+        Menu m=new Menu();
+        m.setVisible(true);
+    }//GEN-LAST:event_jLabel6MouseClicked
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+         // Confirm the deletion action
+    int response = JOptionPane.showConfirmDialog(null, "Êtes-vous sûr de vouloir supprimer tous les rendements de la table suiviederandement1 ?", "Confirmer", JOptionPane.YES_NO_OPTION);
+    if (response == JOptionPane.YES_OPTION) {
+        try {
+            // Load the JDBC driver
+            Class.forName("oracle.jdbc.driver.OracleDriver");
+
+            // Establish the connection
+            try (Connection conn = DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:xe", "system", "123456");
+                 Statement stmt = conn.createStatement()) {
+
+                // SQL command to delete all records from the table
+                String sql = "DELETE FROM suiviederendement1";
+                int rowsDeleted = stmt.executeUpdate(sql);
+
+                // Feedback to the user
+                if (rowsDeleted > 0) {
+                    JOptionPane.showMessageDialog(null, "Tous les rendements ont été supprimés avec succès.");
+                    // Optionally, refresh the table or GUI components
+                    table(); // Assuming you have a method to refresh the data in your table
+                } else {
+                    JOptionPane.showMessageDialog(null, "Aucune donnée n'a été trouvée à supprimer.");
+                }
+            }
+        } catch (ClassNotFoundException | SQLException e) {
+            JOptionPane.showMessageDialog(null, "Erreur lors de la suppression : " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        // TODO add your handling code here:
+        // Check if a row is selected
+    int selectedRow = jTable1.getSelectedRow();
+    if (selectedRow == -1) {
+        JOptionPane.showMessageDialog(null, "Veuillez sélectionner une ligne à supprimer.");
+        return;
+    }
+
+    // Get the ID of the selected row
+    int id = Integer.parseInt(jTable1.getValueAt(selectedRow, 7).toString()); // Assuming ID is in the first column
+
+    // Confirm the deletion action
+    int response = JOptionPane.showConfirmDialog(null, "Êtes-vous sûr de vouloir supprimer le rendement avec l'ID " + id + " ?", "Confirmer", JOptionPane.YES_NO_OPTION);
+    if (response == JOptionPane.YES_OPTION) {
+        try {
+            // Load the JDBC driver
+            Class.forName("oracle.jdbc.driver.OracleDriver");
+
+            // Establish the connection
+            try (Connection conn = DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:xe", "system", "123456");
+                 PreparedStatement pstmt = conn.prepareStatement("DELETE FROM SUIVIEDERENDEMENT1 WHERE ID_SR = ?")) {
+
+                // Set the ID parameter
+                pstmt.setInt(1, id);
+
+                // Execute the DELETE command
+                int rowsDeleted = pstmt.executeUpdate();
+                table();
+                // Feedback to the user
+                if (rowsDeleted > 0) {
+                    JOptionPane.showMessageDialog(null, "Rendement supprimé avec succès.");
+                    // Optionally, refresh the table or GUI components
+                    table1(); // Assuming you have a method to refresh the data in your table
+                } else {
+                    JOptionPane.showMessageDialog(null, "Aucun rendement trouvé avec l'ID spécifié.");
+                }
+            }
+        } catch (ClassNotFoundException | SQLException e) {
+            JOptionPane.showMessageDialog(null, "Erreur lors de la suppression : " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField1ActionPerformed
+
+    private void jTextField5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField5ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField5ActionPerformed
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        // TODO add your handling code here:
+         String nom=jTextField5.getText().trim().toLowerCase();
+        String prenom=jTextField1.getText().trim().toLowerCase();
+        searchByName(nom,prenom);
+    }//GEN-LAST:event_jButton4ActionPerformed
+public void searchByName(String nom, String prenom) {
+    int c;
+    
+    try {
+        Class.forName("oracle.jdbc.driver.OracleDriver");
+        Connection co = DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:xe", "system", "123456");
+
+        // Prepare the SQL query with placeholders for the nom and prenom
+        PreparedStatement search = co.prepareStatement(
+            "SELECT stagiaires.ID_STAGIAIRE, stagiaires.NOM, stagiaires.PRENOM, stagiaires.DATE_NAISSANCE, stagiaires.ADRESSE, stagiaires.EMAIL, encadrant.NOM || ' ' || encadrant.PRENOM AS NOM_ENCADRANT " +
+            "FROM stagiaires JOIN encadrant ON stagiaires.id_encadrant = encadrant.id " +
+            "WHERE stagiaires.NOM = ? AND stagiaires.PRENOM = ?"
+        );
+
+        // Set the parameters for the query
+        search.setString(1, nom);
+        search.setString(2, prenom);
+
+        ResultSet rs = search.executeQuery();
+        ResultSetMetaData Rss = rs.getMetaData();
+        c = Rss.getColumnCount();
+        DefaultTableModel df = (DefaultTableModel) jTable2.getModel();
+        df.setRowCount(0);
+
+        while (rs.next()) {
+            Vector v2 = new Vector();
+            for (int a = 1; a <= c; a++) {
+                v2.add(rs.getString("ID_STAGIAIRE"));
+                v2.add(rs.getString("NOM"));
+                v2.add(rs.getString("PRENOM"));
+                v2.add(rs.getDate("DATE_NAISSANCE"));
+                v2.add(rs.getString("ADRESSE"));
+                v2.add(rs.getString("EMAIL"));
+                v2.add(rs.getString("NOM_ENCADRANT"));
+            }
+            df.addRow(v2);
+        }
+
+        rs.close();
+        search.close();
+        co.close();
+    } catch (ClassNotFoundException a) {
+        JOptionPane.showMessageDialog(null, "Erreur : Pilote Oracle JDBC introuvable.");
+    } catch (SQLException eee) {
+        JOptionPane.showMessageDialog(null, "Erreur : Problème de requête SQL ou de connexion à la base de données.");
+    }
+    
+}
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ClassNotFoundException ex) {
+            java.util.logging.Logger.getLogger(Grende.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (InstantiationException ex) {
+            java.util.logging.Logger.getLogger(Grende.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (IllegalAccessException ex) {
+            java.util.logging.Logger.getLogger(Grende.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(Grende.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                new Grende().setVisible(true);
+            }
+        });
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JTable jTable2;
+    private javax.swing.JTextField jTextField1;
+    private javax.swing.JTextField jTextField2;
+    private javax.swing.JTextField jTextField3;
+    private javax.swing.JTextField jTextField4;
+    private javax.swing.JTextField jTextField5;
+    // End of variables declaration//GEN-END:variables
+}
